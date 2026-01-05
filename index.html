@@ -1,0 +1,2879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAbroad Admissions - Your Pathway to Global Education</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://i.postimg.cc/WbBHxqNY/Go-Abroad-Admissions-logo-(2)-Photoroom.png">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Swiper.js for Hero Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --ga-purple: #6B21A8;
+            --ga-purple-light: #8B5CF6;
+            --ga-yellow: #FBBF24;
+            --ga-dark: #1F2937;
+            --ga-light: #F9FAFB;
+            --ga-white: #FFFFFF;
+            --ga-black: #000000;
+            --ga-gray: #6B7280;
+            --ga-gray-light: #E5E7EB;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--ga-dark);
+            background-color: var(--ga-light);
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+        input, select, textarea {
+            font-family: inherit;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--ga-gray-light);
+            border-top: 3px solid var(--ga-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+        /* ===== UTILITY CLASSES ===== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ga-purple), var(--ga-purple-light));
+            color: var(--ga-white);
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(107, 33, 168, 0.3);
+        }
+        .btn-secondary {
+            background: var(--ga-yellow);
+            color: var(--ga-dark);
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--ga-purple);
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 2px solid var(--ga-purple);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: var(--ga-purple);
+            color: var(--ga-white);
+        }
+        .btn-read-more {
+            background: var(--ga-purple-light);
+            color: var(--ga-white);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            border: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .btn-read-more:hover {
+            background: var(--ga-purple);
+            transform: translateY(-2px);
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--ga-purple);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--ga-gray);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .header-transparent {
+            background: transparent;
+            box-shadow: none;
+        }
+        .header-scrolled {
+            background: var(--ga-white);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header-scrolled .nav-link {
+            color: var(--ga-dark);
+        }
+        .header-scrolled .nav-link:hover {
+            color: var(--ga-purple);
+        }
+        .header-scrolled .mobile-menu-btn {
+            color: var(--ga-dark);
+        }
+        .header-scrolled .logo-text {
+            color: var(--ga-dark);
+        }
+        .header-scrolled .header-search-icon {
+            color: var(--ga-dark);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            height: 80px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--ga-white);
+            transition: color 0.3s;
+        }
+        .nav-desktop {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-link {
+            color: var(--ga-white);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--ga-yellow);
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--ga-yellow);
+        }
+        /* ===== HEADER SEARCH ===== */
+        .header-search {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        .header-search-icon {
+            color: var(--ga-white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .header-search-icon:hover {
+            color: var(--ga-yellow);
+        }
+        .header-search-panel {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            width: 300px;
+            background: var(--ga-white);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 15px;
+            z-index: 1001;
+            display: none;
+            border: 1px solid var(--ga-gray-light);
+        }
+        .header-search-panel.active {
+            display: block;
+            animation: fadeInDown 0.3s ease-out;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .header-search-input-container {
+            position: relative;
+            width: 100%;
+        }
+        .header-search-input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 1px solid var(--ga-gray-light);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            background: var(--ga-light);
+            color: var(--ga-dark);
+            transition: border 0.3s;
+        }
+        .header-search-input:focus {
+            border-color: var(--ga-purple);
+            background: var(--ga-white);
+        }
+        .clear-search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--ga-gray);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 5px;
+            display: none;
+        }
+        .clear-search-btn:hover {
+            color: var(--ga-purple);
+        }
+        .header-search-input:not(:placeholder-shown) + .clear-search-btn {
+            display: block;
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--ga-white);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .mobile-nav {
+            display: none;
+            background: var(--ga-white);
+            padding: 1rem;
+            position: absolute;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header-scrolled .mobile-nav {
+            background: var(--ga-white);
+        }
+        .mobile-nav.active {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .mobile-nav .nav-link {
+            color: var(--ga-dark);
+        }
+        /* ===== RICHMOND-STYLE HERO SLIDER ===== */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            position: relative;
+            margin-top: 0;
+        }
+        .hero-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .swiper-slide {
+            position: relative;
+            overflow: hidden;
+        }
+        .slide-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        /* Richmond-style zoom animation */
+        .slide-background.animate-zoom {
+            animation: richmondZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes richmondZoom {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4));
+        }
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--ga-white);
+            padding: 0 20px;
+        }
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+            margin-top: 6cm;
+            margin-left: 140px;
+            font-size: medium;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .hero-highlight {
+            color: var(--ga-yellow);
+            display: block;
+        }
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+        }
+        /* Richmond-style navigation dots */
+        .richmond-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+        .richmond-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .richmond-dot.active {
+            background: var(--ga-white);
+            transform: scale(1.2);
+        }
+        .richmond-dot:hover {
+            background: var(--ga-white);
+        }
+        /* ===== ABOUT SECTION IMAGE SLIDER ===== */
+        .about-slider-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            height: 400px;
+            position: relative;
+            height: 15cm;
+        }
+        .about-slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .about-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--ga-dark);
+        }
+        .about-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        .about-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            z-index: 2;
+            padding: 0 15px;
+        }
+        .slider-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        .slider-btn:hover {
+            background: var(--ga-yellow);
+            color: var(--ga-dark);
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 2;
+        }
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .slider-dot.active {
+            background: var(--ga-yellow);
+            transform: scale(1.2);
+        }
+        .slider-dot:hover {
+            background: var(--ga-yellow);
+        }
+        /* ===== SCHOLARSHIPS SECTION ===== */
+        .scholarships {
+            padding: 5rem 0;
+            background: var(--ga-white);
+        }
+        .filter-section {
+            background: var(--ga-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 12px 20px;
+            border: 1px solid var(--ga-gray-light);
+            border-radius: 8px;
+            min-width: 200px;
+            background: var(--ga-white);
+            color: var(--ga-dark);
+            font-size: 1rem;
+        }
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--ga-purple);
+        }
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .scholarship-card {
+            background: var(--ga-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--ga-gray-light);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .scholarship-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .scholarship-header {
+            background: linear-gradient(135deg, var(--ga-purple), var(--ga-purple-light));
+            color: var(--ga-white);
+            padding: 1.5rem;
+            position: relative;
+        }
+        .scholarship-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .scholarship-university {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .scholarship-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .scholarship-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--ga-gray);
+        }
+        .scholarship-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .scholarship-description {
+            color: var(--ga-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex: 1;
+        }
+        .scholarship-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .scholarship-tag {
+            background: var(--ga-light);
+            color: var(--ga-purple);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .scholarship-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            padding: 5rem 0;
+            background: var(--ga-light);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--ga-white);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--ga-purple);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--ga-purple);
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--ga-dark);
+        }
+        .service-card p {
+            color: var(--ga-gray);
+            line-height: 1.6;
+        }
+        /* ===== ABOUT SECTION ===== */
+        .about-section {
+            padding: 5rem 0;
+            background: var(--ga-white);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--ga-purple);
+            margin-bottom: 1.5rem;
+        }
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--ga-gray);
+            line-height: 1.7;
+        }
+        /* ===== FOUNDER MESSAGE ===== */
+        .founder-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--ga-purple), var(--ga-purple-light));
+            color: var(--ga-white);
+        }
+        .founder-content {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .founder-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--ga-yellow);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        .founder-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .founder-message h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        .founder-message p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        .founder-signature {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            padding: 5rem 0;
+            background: var(--ga-light);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-form {
+            background: var(--ga-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--ga-dark);
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--ga-gray-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--ga-purple);
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background: var(--ga-white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--ga-purple);
+            color: var(--ga-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-details h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--ga-dark);
+        }
+        .contact-details a,
+        .contact-details p {
+            color: var(--ga-gray);
+            transition: color 0.3s;
+        }
+        .contact-details a:hover {
+            color: var(--ga-purple);
+        }
+        /* ===== MODERN FOOTER ===== */
+        footer {
+            background: black;
+            color: var(--ga-white);
+            padding: 4rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ga-purple), var(--ga-yellow), var(--ga-purple-light));
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--ga-yellow);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 40px;
+            height: 3px;
+            background: var(--ga-purple-light);
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #d1d5db;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--ga-yellow);
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .footer-description {
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        /* SOCIAL ICONS - MODERN */
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: var(--ga-white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .social-icon:hover::before {
+            left: 100%;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-youtube:hover {
+            background: #FF0000;
+        }
+        
+        .social-linkedin:hover {
+            background: #0077B5;
+        }
+        
+        .social-facebook:hover {
+            background: #1877F2;
+        }
+        
+        .social-instagram:hover {
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D, #F56040, #F77737, #FCAF45);
+        }
+        
+        .social-twitter:hover {
+            background: #000000;
+        }
+        
+        /* NEW TIKTOK ICON */
+        .social-tiktok:hover {
+            background: #000000;
+        }
+        
+        /* NEWSLETTER FORM */
+        .newsletter-form {
+            margin-top: 1.5rem;
+        }
+        
+        .newsletter-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--ga-white);
+            margin-bottom: 10px;
+        }
+        
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .newsletter-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .newsletter-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--ga-purple);
+            color: var(--ga-white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--ga-purple-light);
+            transform: translateY(-2px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+        
+        /* ===== FLOATING BUTTONS ===== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--ga-white);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .floating-button:hover {
+            transform: scale(1.1);
+        }
+        .floating-whatsapp {
+            background: #25D366;
+        }
+        .floating-email {
+            background: var(--ga-purple);
+        }
+        .floating-assistance {
+            background: var(--ga-yellow);
+            color: var(--ga-dark);
+        }
+        /* ===== SCHOLARSHIP DETAILS POPUP ===== */
+        .scholarship-popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .scholarship-popup {
+            background: var(--ga-white);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .popup-header {
+            background: linear-gradient(135deg, var(--ga-purple), var(--ga-purple-light));
+            color: var(--ga-white);
+            padding: 2rem;
+            border-radius: 12px 12px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .popup-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        
+        .popup-title-section h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .popup-status {
+            display: inline-block;
+            background: var(--ga-yellow);
+            color: var(--ga-dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .popup-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .popup-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .popup-close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--ga-white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .popup-close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .popup-body {
+            padding: 2.5rem;
+            color: var(--ga-dark);
+        }
+        
+        .blog-style-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .blog-post-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--ga-gray-light);
+            color: var(--ga-gray);
+        }
+        
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .blog-author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .blog-author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .blog-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .blog-content {
+            font-size: 1.05rem;
+        }
+        
+        .blog-content h2 {
+            color: var(--ga-purple);
+            margin: 2.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .blog-content h3 {
+            color: var(--ga-dark);
+            margin: 2rem 0 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .blog-content p {
+            margin-bottom: 1.5rem;
+            color: var(--ga-dark);
+        }
+        
+        .blog-content ul, .blog-content ol {
+            margin: 1.5rem 0 1.5rem 2rem;
+            color: var(--ga-dark);
+        }
+        
+        .blog-content li {
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        .blog-content ul li:before {
+            content: "•";
+            color: var(--ga-purple);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+            position: absolute;
+            left: 0;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.05));
+            border-left: 5px solid var(--ga-yellow);
+            padding: 1.8rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .highlight-box h4 {
+            color: var(--ga-dark);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .deadline-warning {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-left: 5px solid #ef4444;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .deadline-warning i {
+            color: #ef4444;
+            font-size: 1.3rem;
+        }
+        
+        .popup-footer {
+            padding: 1.5rem 2.5rem 2.5rem;
+            border-top: 1px solid var(--ga-gray-light);
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: var(--ga-light);
+            border-radius: 0 0 12px 12px;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .about-content,
+            .founder-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .founder-content {
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            .header-search-panel {
+                width: 280px;
+            }
+            .about-slider-container {
+                height: 350px;
+            }
+            .popup-header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .popup-title-section h1 {
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .nav-desktop {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            .filter-select {
+                min-width: 100%;
+            }
+            .scholarship-grid {
+                grid-template-columns: 1fr;
+            }
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            .floating-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            .floating-button:not(:last-child) {
+                display: none;
+            }
+            .floating-whatsapp {
+                display: flex !important;
+            }
+            .header-search {
+                margin-left: auto;
+                margin-right: 1rem;
+            }
+            .header-search-panel {
+                width: calc(100vw - 40px);
+                right: -10px;
+            }
+            .about-slider-container {
+                height: 300px;
+            }
+            .scholarship-popup {
+                max-width: 95%;
+                margin: 10px;
+            }
+            .popup-body {
+                padding: 1.5rem;
+            }
+            .blog-post-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .popup-footer {
+                flex-direction: column;
+            }
+            .popup-footer button {
+                width: 100%;
+            }
+            /* Adjust hero content for mobile */
+            .hero-content {
+                margin-left: 0;
+                margin-top: 4cm;
+                padding: 0 15px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-search-panel {
+                width: calc(100vw - 30px);
+            }
+            .scholarship-actions {
+                flex-direction: column;
+            }
+            .scholarship-actions button {
+                width: 100%;
+            }
+            .about-slider-container {
+                height: 250px;
+            }
+            .popup-header {
+                padding: 1.5rem;
+            }
+            .popup-title-section h1 {
+                font-size: 1.3rem;
+            }
+            .popup-meta {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .blog-content h2 {
+                font-size: 1.3rem;
+            }
+            .hero-content {
+                margin-top: 3cm;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header-transparent">
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://i.postimg.cc/Pr3dWcht/img5-removebg-preview.png" alt="GoAbroad Admissions Logo" class="logo-img">
+                <!-- Added title text next to logo -->
+                <div class="logo-text" style="font-size: 1.2rem; color: var(--ga-yellow);"></div>
+            </div>
+            <nav class="nav-desktop">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#scholarships" class="nav-link">Scholarships</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <!-- HEADER SEARCH AREA -->
+                <div class="header-search">
+                    <div class="header-search-icon" id="headerSearchIcon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="header-search-panel" id="headerSearchPanel">
+                        <div class="header-search-input-container">
+                            <input type="text" class="header-search-input" placeholder="Search scholarships by country, degree, or keyword..." id="headerSearchInput">
+                            <button class="clear-search-btn" id="clearSearchBtn" title="Clear search">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--ga-gray);">
+                            <i class="fas fa-lightbulb"></i> Try: "USA", "Master's", "Fully Funded"
+                        </div>
+                    </div>
+          <a href="" onclick="openGoogleForm()" style="color: var(--ga-yellow);">Request Assistance</a>
+                </div>
+            </nav>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+            <a href="#home" class="nav-link" onclick="toggleMobileMenu()">Home</a>
+            <a href="#about" class="nav-link" onclick="toggleMobileMenu()">About</a>
+            <a href="#scholarships" class="nav-link" onclick="toggleMobileMenu()">Scholarships</a>
+            <a href="#services" class="nav-link" onclick="toggleMobileMenu()">Services</a>
+            <a href="#contact" class="nav-link" onclick="toggleMobileMenu()">Contact</a>
+            <button class="btn-primary" style="margin-top: 1rem; width: 100%;" onclick="openGoogleForm()">Request Assistance</button>
+        </div>
+    </header>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="swiper hero-slider">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide">
+                    <div class="slide-background animate-zoom" style="background-image: url('https://i.postimg.cc/rm0MyKch/img10.avif')"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1 class="hero-title">
+                                    Do you dream about it?
+                                    <span class="hero-highlight">We help you make your study abroad journey a reality!</span>
+                                </h1>
+                                <p class="hero-subtitle">
+                                    GoAbroad Admissions connects students to international-quality education at top destinations worldwide including USA, UK, Canada, Australia, China, and more.
+                                </p>
+                                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                                    <button class="btn-primary" onclick="scrollToSection('scholarships')">Explore Scholarships</button>
+                                    <button class="btn-secondary" onclick="openCalendly()">Book Consultation</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="swiper-slide">
+                    <div class="slide-background animate-zoom" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1 class="hero-title">
+                                    <span class="hero-highlight">Multiple Scholarships</span>
+                                    For Students Worldwide
+                                </h1>
+                                <p class="hero-subtitle">
+                                    Access scholarship databases.
+                                </p>
+                                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem;">
+                                    <button class="btn-primary" onclick="scrollToSection('scholarships')">View Scholarships</button>
+                                    <button class="btn-outline" onclick="openGoogleForm()" style="color: yellow;">Request Assistance</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="swiper-slide">
+                    <div class="slide-background animate-zoom" style="background-image: url('https://i.postimg.cc/6qj0g7vM/img60.jpg')"></div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1 class="hero-title">
+                                    Professional Application
+                                    <span class="hero-highlight">Guidance & Support</span>
+                                </h1>
+                                <p class="hero-subtitle">
+                                    From university selection to visa processing - we handle every step of your study abroad journey.
+                                </p>
+                                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem;">
+                                    <button class="btn-primary" onclick="scrollToSection('services')">Our Services</button>
+                                    <button class="btn-secondary" onclick="openCalendly()">Free Consultation</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Richmond-style navigation dots -->
+            <div class="richmond-nav">
+                <div class="richmond-dot active" onclick="goToSlide(0)"></div>
+                <div class="richmond-dot" onclick="goToSlide(1)"></div>
+                <div class="richmond-dot" onclick="goToSlide(2)"></div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== ABOUT SECTION WITH IMAGE SLIDER ===== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About GoAbroad Admissions</h2>
+            <p class="section-subtitle">Bridging the gap between students and global education opportunities</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Your Pathway to Global Education</h2>
+                    <p>
+                        At GoAbroad Admissions, we specialize in eliminating the gap between students and their global education dreams.
+                        We address inaccessibility to credible sources of information, the need for financial assistance through scholarships,
+                        and the guidance required to secure admissions at competitive universities worldwide.
+                    </p>
+                    <p>
+                        Whether you're familiar with international university applications or just starting your journey, we have a team
+                        of dedicated professionals who have been in your shoes before. We know how to help you stand out and land
+                        transformative scholarships and educational opportunities.
+                    </p>
+                    <button class="btn-primary" style="margin-top: 2rem;" onclick="openCalendly()">
+                        Start Your Journey
+                    </button>
+                </div>
+                <div class="about-slider-container">
+                    <div class="about-slider">
+                        <!-- Slide 1 -->
+                        <div class="about-slide active">
+                            <img src="https://i.postimg.cc/rm0MyKch/img10.avif" alt="Successful Scholarship Recipients">
+                            <div class="slide-caption">
+                                <h4>We handle scholarship application process</h4>
+                                <p>From top destinations such as the USA, UK, Finland, China and more</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="about-slide">
+                            <img src="https://i.postimg.cc/6qj0g7vM/img60.jpg" alt="University Partnerships">
+                            <div class="slide-caption">
+                                <h4>University Partnerships</h4>
+                                <p>Direct connections with international universities</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="about-slide">
+                            <img src="https://i.postimg.cc/1XrTyQg0/img20.avif" alt="Workshop Sessions">
+                            <div class="slide-caption">
+                                <h4>Workshop Sessions</h4>
+                                <p>Interactive guidance sessions for applicants</p>
+                            </div>
+                        </div>
+                         <div class="about-slide">
+                            <img src="https://i.postimg.cc/NMYPN3xP/img11.avif" alt="Workshop Sessions">
+                            <div class="slide-caption">
+                                <h4>Workshop Sessions</h4>
+                                <p>Interactive guidance sessions for applicants</p>
+                            </div>
+                        </div>
+                         <!-- Slide 3 -->
+                        <div class="about-slide">
+                            <img src="https://i.postimg.cc/856PHrt4/img90.avif" alt="Workshop Sessions">
+                            <div class="slide-caption">
+                                <h4>Workshop Sessions</h4>
+                                <p>Interactive guidance sessions for applicants</p>
+                            </div>
+                        </div>
+                         <!-- Slide 3 -->
+                        <div class="about-slide">
+                            <img src="https://i.postimg.cc/856PHrt4/img90.avif" alt="Workshop Sessions">
+                            <div class="slide-caption">
+                                <h4>Workshop Sessions</h4>
+                                <p>Interactive guidance sessions for applicants</p>
+                            </div>
+                        </div>
+                         
+                        <!-- Slide 4 -->
+                        <div class="about-slide">
+                            <img src="https://i.postimg.cc/rm0MyKch/img10.avif" alt="Global Education Network">
+                            <div class="slide-caption">
+                                <h4>Global Education Network</h4>
+                                <p>Building connections across continents</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <!-- Navigation arrows -->
+                    <div class="slider-nav">
+                        <button class="slider-btn prev-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <!-- Dots indicator -->
+                    <div class="slider-dots">
+                        <div class="slider-dot active" data-slide="0"></div>
+                        <div class="slider-dot" data-slide="1"></div>
+                        <div class="slider-dot" data-slide="2"></div>
+                        <div class="slider-dot" data-slide="3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SCHOLARSHIPS SECTION ===== -->
+    <section class="scholarships" id="scholarships">
+        <div class="container">
+            <h2 class="section-title">Available Scholarships</h2>
+            <p class="section-subtitle">Browse and filter through scholarship opportunities from top universities worldwide.</p>
+            <div class="filter-section">
+                <div class="filter-row">
+                    <select class="filter-select" id="countryFilter">
+                        <option value="">All Countries</option>
+                        <option value="china">China</option>
+                        <option value="hungary">Hungary</option>
+                        <option value="saudi">Saudi Arabia</option>
+                        <option value="france">France</option>
+                        <option value="usa">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="canada">Canada</option>
+                        <option value="australia">Australia</option>
+                        <option value="germany">Germany</option>
+                        <option value="japan">Japan</option>
+                        <option value="switzerland">Switzerland</option>
+                        <option value="kuwait">Kuwait</option>
+                        <option value="europe">Europe</option>
+                    </select>
+                    <select class="filter-select" id="degreeFilter">
+                        <option value="">All Degrees</option>
+                        <option value="bachelor">Bachelor's</option>
+                        <option value="master">Master's</option>
+                        <option value="phd">PhD</option>
+                    </select>
+                    <select class="filter-select" id="fundingFilter">
+                        <option value="">All Funding Types</option>
+                        <option value="fully-funded">Fully Funded</option>
+                        <option value="partial">Partially Funded</option>
+                        <option value="tuition">Tuition Only</option>
+                        <option value="stipend">Stipend Only</option>
+
+                    </select>
+                    <button class="btn-primary" onclick="applyFilters()">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                    <button class="btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+            <div class="scholarship-grid" id="scholarshipGrid">
+                <!-- Scholarships will be loaded here dynamically -->
+            </div>
+            <div class="load-more" id="loadMoreContainer">
+                <button class="btn-outline" onclick="loadMoreScholarships()" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> View More Scholarships
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Comprehensive Services</h2>
+            <p class="section-subtitle">End-to-end support for every step of your study abroad journey</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>University Admissions</h3>
+                    <p>Strategic school selection, application preparation, and submission for universities worldwide with personalized guidance.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Scholarship Applications</h3>
+                    <p>Full and partial scholarship applications with personalized strategy, essay development, and deadline management.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Essay Writing & Review</h3>
+                    <p>From scratch writing, editing, and professional review of SOPs, personal statements, and all application essays.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Document Preparation</h3>
+                    <p>SOP, research proposals, CV/resume, motivation letters, recommendation letters, transcripts, and portfolio preparation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h3>Visa & Travel Support</h3>
+                    <p>Visa application assistance, flight bookings, accommodation arrangements, and pre-departure orientation.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Interview Preparation</h3>
+                    <p>Mock interviews, coaching for university and scholarship interviews, and communication skills development.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <button class="btn-primary" onclick="openGoogleForm()">
+                    <i class="fas fa-handshake"></i> Request Service Assistance
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- ===== FOUNDER MESSAGE ===== -->
+    <section class="founder-section" id="founder">
+        <div class="container">
+            <div class="founder-content">
+                <div class="founder-avatar">
+                    <img src="https://i.postimg.cc/FzCwLMSw/img40.png" alt="Alexis Hakizimana - Founder">
+                </div>
+                <div class="founder-message">
+                    <h2>Message from the founder of GoAbroad Admissions</h2>
+                    <p>
+                        "I founded GoAbroad Admissions with a clear mission: to help talented students access world-class education while eliminating financial barriers through scholarships. Having personally navigated the competitive admissions landscape and secured a fully-funded scholarship to Amherst College with a 3% acceptance rate, I understand the challenges students face."
+                    </p>
+                    <p>
+                        "My scholarship covered over $90,000 annually, including tuition, housing, meals, flights, and insurance. This transformative experience showed me that with the right guidance, any determined student can achieve similar success. At GoAbroad Admissions, we're committed to making that guidance accessible to everyone."
+                    </p>
+                    <p class="founder-signature">
+                        - Alexis Hakizimana, Founder & Education Consultant
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Contact us for personalized assistance with your study abroad journey</p>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--ga-purple);">Send us a Message</h3>
+                    <form id="contactForm" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone" placeholder="Your Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="subject">Subject *</label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject of your message" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="message">Your Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Tell us about your study abroad goals and how we can help..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;" id="submitBtn">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Us</h4>
+                            <a href="mailto:goabroadadmissions@outlook.com">goabroadadmissions@outlook.com</a>
+                            <p>We typically respond within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <a href="https://api.whatsapp.com/send/?phone=250784173351">+250 784 173 351</a>
+                            <p>Fast response for instant queries</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Phone Call</h4>
+                            <a href="tel:+250789410951">+250 789 410 951</a>
+                            <p>Mon-Fri: 9AM-6PM | Sat: 10AM-2PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Book Consultation</h4>
+                            <p>Schedule a free consultation call with our experts</p>
+                            <button class="btn-secondary" style="margin-top: 0.5rem;" onclick="openCalendly()">
+                                <i class="fas fa-video"></i> Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ===== MODERN FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <div class="logo" style="margin-bottom: 1.5rem;">
+                        <img src="https://i.postimg.cc/Pr3dWcht/img5-removebg-preview.png" alt="GoAbroad Admissions Logo" class="logo-img" style="height: 40px;">
+                        <div style="display: inline-block; vertical-align: middle; margin-left: 10px;">
+                            <div style="color: var(--ga-yellow); font-weight: 700; font-size: 1.2rem;">GoAbroad</div>
+                            <div style="color: var(--ga-white); font-weight: 600; font-size: 0.9rem;">Admissions</div>
+                        </div>
+                    </div>
+                    <p class="footer-description" style="color: var(--ga-yellow); font-style: italic;">
+                        Your trusted pathway to global education and scholarships. We connect ambitious students with life-changing opportunities worldwide.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://youtube.com/@xmaopportunitiesportal" class="social-icon social-youtube" target="_blank" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/goabroad-admissions-361873399/" class="social-icon social-linkedin" target="_blank" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1JYd3mLj5X/" class="social-icon social-facebook" target="_blank" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/goabroad_admissions" class="social-icon social-instagram" target="_blank" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://x.com/GoAbroad_Go" class="social-icon social-twitter" target="_blank" title="X (Twitter)">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <!-- Added TikTok link with X icon -->
+                        <a href="https://www.tiktok.com/@xmaopportunitiesportal?_r=1&_t=ZP-928v4nvs5z5" class="social-icon social-tiktok" target="_blank" title="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="#scholarships"><i class="fas fa-graduation-cap"></i> Scholarships</a></li>
+                        <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="#" onclick="openCalendly()"><i class="fas fa-calendar-alt"></i> Book Consultation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Get in Touch</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:goabroadadmissions@outlook.com"><i class="fas fa-envelope"></i> Email Us</a></li>
+                        <li><a href="https://api.whatsapp.com/send/?phone=250784173351"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+                        <li><a href="tel:+250789410951"><i class="fas fa-phone"></i> Call Us</a></li>
+                        <li><a href="#" onclick="openGoogleForm()"><i class="fas fa-hands-helping"></i> Request Assistance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Stay Updated</h3>
+                    <p class="footer-description">
+                        Subscribe to our newsletter for latest scholarship opportunities and study abroad tips.
+                    </p>
+                    <div class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Your email address">
+                        <button class="newsletter-btn" onclick="subscribeNewsletter()">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; Copyright 2026 GoAbroad Admissions. All rights reserved. | KG 814 Street, Gasabo, Kigali City, Rwanda</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem; color: #6b7280;">
+                    
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ===== SCHOLARSHIP DETAILS POPUP ===== -->
+    <div class="scholarship-popup-overlay" id="scholarshipPopup">
+        <div class="scholarship-popup">
+            <div class="popup-header">
+                <div class="popup-header-content">
+                    <div class="popup-title-section">
+                        <h1 id="popupTitle">CHINESE GOVERNMENT SCHOLARSHIP 2026/2027</h1>
+                        <div class="popup-status">APPLICATION CURRENTLY OPEN</div>
+                        <div class="popup-meta">
+                            <div class="popup-meta-item">
+                                <i class="fas fa-university"></i>
+                                <span id="popupUniversity">Chinese Universities</span>
+                            </div>
+                            <div class="popup-meta-item">
+                                <i class="fas fa-globe"></i>
+                                <span id="popupCountry">China</span>
+                            </div>
+                            <div class="popup-meta-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span id="popupDegree">Bachelor's, Master's & PhD</span>
+                            </div>
+                            <div class="popup-meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span id="popupDeadline">January 15, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="popup-close-btn" onclick="closeScholarshipPopup()">&times;</button>
+                </div>
+            </div>
+            
+            <div class="popup-body">
+                <div class="blog-style-content">
+                    <div class="blog-post-meta">
+                        <div class="blog-author">
+                            <div class="blog-author-avatar">
+                                <img src="https://i.postimg.cc/FzCwLMSw/img40.png" alt="Alexis Hakizimana">
+                            </div>
+                            <div>
+                                <strong>Alexis Hakizimana</strong>
+                                <div style="font-size: 0.9rem; opacity: 0.8;">XMA OPPORTUNITIES PORTAL (XOP)</div>
+                            </div>
+                        </div>
+                        <div class="blog-date">
+                            <i class="far fa-calendar"></i>
+                            <span>December 01, 2025</span>
+                        </div>
+                    </div>
+                    
+                    <div class="blog-content" id="popupContent">
+                        <!-- Content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="popup-footer">
+                <button class="btn-primary" onclick="openGoogleForm()">
+                    <i class="fas fa-handshake"></i> Request Application Assistance
+                </button>
+                <button class="btn-secondary" onclick="openCalendly()">
+                    <i class="fas fa-video"></i> Book Free Consultation
+                </button>
+                <button class="btn-outline" onclick="closeScholarshipPopup()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== FLOATING BUTTONS ===== -->
+    <div class="floating-buttons">
+        <button class="floating-button floating-assistance" onclick="openGoogleForm()" title="Request Assistance">
+            <i class="fas fa-hands-helping"></i>
+        </button>
+        <a href="mailto:goabroadadmissions@outlook.com" class="floating-button floating-email" title="Email Us">
+            <i class="fas fa-envelope"></i>
+        </a>
+        <a href="https://api.whatsapp.com/send/?phone=250784173351" class="floating-button floating-whatsapp" target="_blank" title="WhatsApp Chat">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+    
+    <!-- ===== EXTERNAL LIBRARIES ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // ===== INITIALIZATION =====
+        let heroSwiper = null;
+        let scholarships = [];
+        let displayedScholarships = [];
+        const itemsPerPage = 6;
+        let currentPage = 0;
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let slideInterval = null;
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize hero slider
+            initializeHeroSlider();
+            // Initialize header scroll effect
+            initHeaderScroll();
+            // Load scholarships data with full details
+            loadScholarshipsData();
+            // Set up event listeners
+            setupEventListeners();
+            // Initialize header search functionality
+            initHeaderSearch();
+            // Initialize about section image slider
+            initAboutSlider();
+            // Initialize popup close on ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeScholarshipPopup();
+                }
+            });
+            // Close popup when clicking outside
+            document.getElementById('scholarshipPopup').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeScholarshipPopup();
+                }
+            });
+        });
+        
+        // ===== ABOUT SECTION IMAGE SLIDER =====
+        function initAboutSlider() {
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => changeSlide(-1));
+            }
+            
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => changeSlide(1));
+            }
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    goToSlide(slideIndex);
+                });
+            });
+            
+            startAutoSlide();
+        }
+        
+        function changeSlide(direction) {
+            stopAutoSlide();
+            const newSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            goToSlide(newSlide);
+            startAutoSlide();
+        }
+        
+        function goToSlide(slideIndex) {
+            const slides = document.querySelectorAll('.about-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = slideIndex;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        function startAutoSlide() {
+            stopAutoSlide();
+            slideInterval = setInterval(() => {
+                changeSlide(1);
+            }, 5000);
+        }
+        
+        function stopAutoSlide() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+        }
+        
+        // ===== HEADER SEARCH FUNCTIONALITY =====
+        function initHeaderSearch() {
+            const searchIcon = document.getElementById('headerSearchIcon');
+            const searchPanel = document.getElementById('headerSearchPanel');
+            const searchInput = document.getElementById('headerSearchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            
+            if (searchIcon && searchPanel) {
+                searchIcon.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    searchPanel.classList.toggle('active');
+                    if (searchPanel.classList.contains('active')) {
+                        searchInput.focus();
+                    }
+                });
+                
+                document.addEventListener('click', function(e) {
+                    if (!searchPanel.contains(e.target) && !searchIcon.contains(e.target)) {
+                        searchPanel.classList.remove('active');
+                    }
+                });
+
+                if (searchInput) {
+                    searchInput.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            performHeaderSearch(this.value);
+                        }
+                    });
+                    
+                    if (clearSearchBtn) {
+                        clearSearchBtn.addEventListener('click', function() {
+                            searchInput.value = '';
+                            searchInput.focus();
+                            resetFilters();
+                        });
+                    }
+                }
+            }
+        }
+        
+        function performHeaderSearch(query) {
+            if (!query.trim()) return;
+            
+            const countryFilter = document.getElementById('countryFilter');
+            const degreeFilter = document.getElementById('degreeFilter');
+            const fundingFilter = document.getElementById('fundingFilter');
+            
+            countryFilter.value = '';
+            degreeFilter.value = '';
+            fundingFilter.value = '';
+            
+            const countryOptions = Array.from(countryFilter.options).map(opt => opt.text.toLowerCase());
+            const queryLower = query.toLowerCase();
+            let countryFound = false;
+            
+            countryOptions.forEach((country, index) => {
+                if (country.includes(queryLower) && country !== "all countries") {
+                    countryFilter.value = countryFilter.options[index].value;
+                    countryFound = true;
+                }
+            });
+            
+            if (!countryFound) {
+                if (queryLower.includes('bachelor') || queryLower.includes('undergraduate')) {
+                    degreeFilter.value = 'bachelor';
+                }
+                else if (queryLower.includes('master') || queryLower.includes('graduate')) {
+                    degreeFilter.value = 'master';
+                }
+                else if (queryLower.includes('phd') || queryLower.includes('doctorate')) {
+                    degreeFilter.value = 'phd';
+                }
+                else if (queryLower.includes('fully') || queryLower.includes('full')) {
+                    fundingFilter.value = 'fully-funded';
+                }
+                else if (queryLower.includes('partial') || queryLower.includes('part')) {
+                    fundingFilter.value = 'partial';
+                }
+                else if (queryLower.includes('tuition')) {
+                    fundingFilter.value = 'tuition';
+                }
+            }
+            
+            applyFilters();
+            scrollToSection('scholarships');
+            
+            const searchInput = document.getElementById('headerSearchInput');
+            const originalText = searchInput.placeholder;
+            searchInput.placeholder = `Searching for: ${query}`;
+            setTimeout(() => {
+                searchInput.placeholder = originalText;
+            }, 2000);
+        }
+        
+        // ===== HERO SLIDER =====
+        function initializeHeroSlider() {
+            heroSwiper = new Swiper('.hero-slider', {
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                effect: 'fade',
+                fadeEffect: {
+                    crossFade: true
+                },
+                on: {
+                    slideChange: function() {
+                        updateRichmondDots(this.realIndex);
+                    }
+                }
+            });
+            
+            setTimeout(() => {
+                const slides = document.querySelectorAll('.slide-background');
+                slides.forEach(slide => {
+                    slide.classList.add('animate-zoom');
+                });
+            }, 100);
+        }
+        
+        function updateRichmondDots(activeIndex) {
+            const dots = document.querySelectorAll('.richmond-dot');
+            dots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        function goToHeroSlide(index) {
+            if (heroSwiper) {
+                heroSwiper.slideTo(index);
+            }
+        }
+        
+        // ===== HEADER SCROLL EFFECT =====
+        function initHeaderScroll() {
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                const hero = document.querySelector('.hero');
+                const heroHeight = hero.offsetHeight;
+                
+                if (window.scrollY > heroHeight - 100) {
+                    header.classList.remove('header-transparent');
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.add('header-transparent');
+                    header.classList.remove('header-scrolled');
+                }
+            });
+            
+            const header = document.querySelector('header');
+            const hero = document.querySelector('.hero');
+            const heroHeight = hero.offsetHeight;
+            
+            if (window.scrollY > heroHeight - 100) {
+                header.classList.remove('header-transparent');
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.add('header-transparent');
+                header.classList.remove('header-scrolled');
+            }
+        }
+        
+        // ===== SCHOLARSHIPS DATA WITH FULL BLOG CONTENT =====
+        function loadScholarshipsData() {
+            scholarships = [
+                {
+                    id: 1,
+                    title: "CHINESE GOVERNMENT SCHOLARSHIP 2026/2027",
+                    university: "Chinese Universities",
+                    country: "China",
+                    degree: "Bachelor's, Master's & PhD",
+                    funding: "Fully Funded",
+                    deadline: "April 30, 2026",
+                    field: "All Fields",
+                    duration: "4-5 Years",
+                    description: "The Chinese Government Scholarship is a fully-funded scholarship for international students to pursue undergraduate, graduate, and doctoral studies in China.",
+                    blogContent: `
+                        <p>Good news! Good news! You can now study in China on a full scholarship. For the academic year starting in 2026, China is offering fully funded Chinese Government Scholarships for students from countries with which China has bilateral cooperation. It is open at all levels of higher education: bachelor's, master's, and PhD. It is also open to general scholars and senior scholars.</p>
+                        
+                        <p>This scholarship covers the entire duration of your study program in addition to the Chinese language preparatory year.</p>
+                        
+                        <p>You can study a program of your choice across various sectors, including science, engineering, agriculture, medicine, economics, law, management, education, history, literature, philosophy, and fine arts.</p>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-gift"></i> Benefits of the Chinese Government Scholarship</h4>
+                            <ul>
+                                <li><strong>Full tuition fees covered</strong></li>
+                                <li><strong>Free University dormitory/housing</strong> or accommodation subsidy</li>
+                                <li><strong>Comprehensive medical insurance:</strong> CNY 800 per year (Students pursuing programs that last less than six months receive an insurance worth CNY 400 per person)</li>
+                                <li><strong>Stipend:</strong>
+                                    <ul>
+                                        <li>CNY 2,500 per month for undergraduates</li>
+                                        <li>CNY 3,000 per month for Master's students</li>
+                                        <li>CNY 3,500 per month for doctoral students/senior scholars</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <h3>Eligibility</h3>
+                        <ul>
+                            <li>Be a citizen of a country other than the People's Republic of China, in good health both mentally and physically</li>
+                            <li>Be academically excellent; hold a high school diploma if seeking a bachelor's degree, a bachelor's if applying for a master's degree, a master's if seeking a doctoral program, a high school diploma or higher when applying for a general scholar program, hold a master's degree or an associate professor or above when applying for senior scholar program.</li>
+                            <li><strong>Age limit:</strong> 25 at the time of applying for an undergraduate program; 35 when applying for a master's program, 40 when applying for a doctoral program, 45 when applying for a general scholar program, and 50 when applying for a senior scholar program.</li>
+                            <li>Take the "China Scholastic Competency Assessment (CSCA)" on www.csca.cn and upload a valid score report when applying for bachelor's programs.</li>
+                            <li>Meet the Chinese language proficiency if applying for the Chinese program as a general scholar (excluding Chinese language majors) or senior scholar (Level 3) & Level 4 for Chinese-taught master's or doctoral programs.</li>
+                            <li>Meet admission requirements set by the university you choose to apply to in terms of language proficiency and academic ability when applying for a program taught in a language other than Chinese.</li>
+                        </ul>
+                        
+                        <h3>How to Apply? Follow the following steps</h3>
+                        <ol>
+                            <li>Choose a Chinese university and academic program (subject or major). Browse Universities and majors via <a href="http://www.campuschina.org" target="_blank">http://www.campuschina.org</a> website</li>
+                            <li>Contact your chosen university to express interest. The university might offer you pre-admission documents. Reach out to them via their official website or email</li>
+                            <li>Reach out to an application-receiving agency for a recommendation. For Rwandan students, it is through the Higher Education Council. Check out their official website.</li>
+                            <li>Fill out and submit the Application Form for Chinese Government Scholarship online via the Chinese Government Scholarship Information System (<a href="https://www.campuschina.org" target="_blank">https://www.campuschina.org</a>)</li>
+                        </ol>
+                        
+                        <div class="deadline-warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>
+                                <strong>Application Deadline:</strong> April 30, 2026 (varies by country)
+                            </div>
+                        </div>
+                        
+                        <h3>Required Documents</h3>
+                        <ul>
+                            <li>Filled application form for the Chinese Government Scholarship.</li>
+                            <li>A clear scanned copy of the biographical information page of your ordinary passport. The passport should be valid for 12 months or more from the expected start date.</li>
+                            <li>Notarized diploma and certificate of higher education. For students currently in their university studies, they should submit the certificate of expected graduation or student status issues by his/her university.</li>
+                            <li>Academic records. For documents in languages other than English or Chinese, notarized English or Chinese translations should be attached.</li>
+                            <li>Language Proficiency documents, such as HSK, IELTS, TOEFL, or others, per your chosen university's requirements.</li>
+                            <li>CSCA Score Report for applicants seeking to pursue a bachelor's degree. Register to take CSCA before the application deadline and obtain a valid score report.</li>
+                            <li>Pre-Admission Documents issued by your chosen university's international admissions department or an invitation letter from the school or professors, etc.</li>
+                            <li>A study or research plan written in Chinese or in English (no less than 200 words/characters for undergraduates; no less than 500 words/characters for scholars; no less than 1000 words/characters for postgraduates)</li>
+                            <li>(Only for postgraduate program applicants) Two recommendation letters in Chinese or English from professors or associate professors.</li>
+                            <li>An applicant for the arts or design program shall provide his/her own works (such as videos and paintings)</li>
+                            <li>An applicant under the age of 18 shall submit the legal documents of his/her legal guardian(s) in China</li>
+                            <li>Valid and complete Foreigner Physical Examination form: Signed, sealed with a photograph of the applicant, and bearing the official stamp of the hospital.</li>
+                            <li>Valid certificate of Non-criminal Record (or Police Clearance Certificate)</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-lightbulb"></i> Important Notes</h4>
+                            <ul>
+                                <li>Application deadlines vary by country. Check with the Chinese embassy in your country for specific deadlines.</li>
+                                <li>Most Chinese universities have English-taught programs, but Chinese language proficiency can increase your scholarship chances.</li>
+                                <li>Apply early as the process can take several months.</li>
+                                <li>For Rwandan students, contact the Higher Education Council for guidance and recommendation.</li>
+                            </ul>
+                        </div>
+                    `,
+                    blogUrl: "https://xmaopportunitiesportal.blogspot.com/search?q=CHINESE+GOVERNMENT+SCHOLARSHIP+2026",
+                    tags: ["china", "fully-funded", "bachelor", "master", "phd"]
+                },
+                {
+                    id: 2,
+                    title: "STIPENDIUM HUNGARICUM SCHOLARSHIP 2026/2027",
+                    university: "Hungarian Universities",
+                    country: "Hungary",
+                    degree: "Bachelor's, Master's & PhD",
+                    funding: "Fully Funded",
+                    deadline: "January 15, 2026",
+                    field: "All Fields",
+                    duration: "3-6 Years",
+                    description: "Stipendium Hungaricum is a fully-funded scholarship program for international students to study in Hungary.",
+                    blogContent: `
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <img src="https://i.postimg.cc/nc8yTdZt/hungary-scholarship.jpg" alt="Stipendium Hungaricum Scholarship" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px;">
+                            <p style="font-size: 0.9rem; color: var(--ga-gray); margin-top: 0.5rem;">Stipendium Hungaricum Scholarship for international students</p>
+                        </div>
+                        
+                        <p>Did you know that you can study on a full scholarship in Europe without worrying about educational costs?</p>
+                        
+                        <p>The government of Hungary is offering fully funded scholarships to international students through the Stipendium Hungaricum Scholarship programme for the academic year that starts in September 2026.</p>
+                        
+                        <p>The Stipendium Hungaricum Scholarship is one of the most prestigious higher education scholarships that can allow you to study in a wide range of courses without worrying about finances.</p>
+                        
+                        <p>From Bachelor's level to PhD, this scholarship has got you covered. This scholarship is valid until the end of your program of study.</p>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-gift"></i> THE BENEFITS OF THE STIPENDIUM HUNGARICUM SCHOLARSHIP</h4>
+                            <ul>
+                                <li><strong>Full tuition will be covered</strong></li>
+                                <li><strong>Monthly stipend</strong> (EUR 110 for bachelor's, non-degree, master's, and one-tier master's level & EUR 335 and 460 for doctoral students) (funds are approximated)</li>
+                                <li><strong>Accommodation contribution</strong> - free dormitory place or a contribution of EUR 100 to accommodation costs.</li>
+                                <li><strong>Medical insurance</strong></li>
+                            </ul>
+                            <p><em>Note: The above provisions of this scholarship might not be enough for your living expenses. Fortunately, you can work part-time while studying. (30 hours per week during the academic term and up to 90 days during breaks.</em></p>
+                        </div>
+                        
+                        <h3>DOCUMENTS YOU NEED TO APPLY</h3>
+                        <ul>
+                            <li>Online application</li>
+                            <li>Motivation letter</li>
+                            <li>school certificate (secondary school certificate (bachelor's applicants), bachelor degree (master's applicants), master's degree(PhD applicants))</li>
+                            <li>Transcripts</li>
+                            <li>National ID copy or valid passport</li>
+                            <li>Recommendation letter</li>
+                            <li>Research Plan (Doctoral level applicants)</li>
+                        </ul>
+                        
+                        <h3>HOW TO APPLY FOR THE STIPENDIUM HUNGARICUM SCHOLARSHIP?</h3>
+                        
+                        <p>The application is done in two processes:</p>
+                        
+                        <ol>
+                            <li>Submit an application via your sending partner. For Rwandan students, HEC is a sending partner, and you should submit your application there first. Check out HEC's website and scroll down to the Republic of Hungary - Government of Rwanda scholarship. For students outside of Rwanda, check out your sending partner.</li>
+                            <li>Submit an application for the Stipendium Hungaricum Scholarship via the official online application portal</li>
+                        </ol>
+                        
+                        <div class="deadline-warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>
+                                <strong>DEADLINE TO APPLY:</strong> You have until January 1, 2026, to submit your application through both your sending partner and via the stipendium hungaricum scholarship online application platform.
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-lightbulb"></i> Important Notes</h4>
+                            <ul>
+                                <li>Applications are submitted through the sending partner in your home country first</li>
+                                <li>Each country has a different sending partner - check with your Ministry of Education</li>
+                                <li>You can choose up to 2 different study programs in your application</li>
+                                <li>Some programs may require entrance exams or interviews</li>
+                                <li>The scholarship covers the duration of your study program</li>
+                            </ul>
+                        </div>
+                    `,
+                    blogUrl: "https://xmaopportunitiesportal.blogspot.com/search?q=STIPENDIUM+HUNGARICUM+SCHOLARSHIP",
+                    tags: ["hungary", "fully-funded", "bachelor", "master", "phd"]
+                },
+                {
+                    id: 3,
+                    title: "KAUST FULLY FUNDED GRADUATE SCHOLARSHIPS 2026",
+                    university: "King Abdullah University of Science and Technology",
+                    country: "Saudi Arabia",
+                    degree: "Master's & PhD",
+                    funding: "Fully Funded",
+                    deadline: "January 15, 2026",
+                    field: "Science & Technology",
+                    duration: "2-4 Years",
+                    description: "KAUST offers fully-funded graduate scholarships for Master's and PhD programs in science and technology fields.",
+                    blogContent: `
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <img src="https://i.postimg.cc/4N41LbGJ/kaust-scholarship.jpg" alt="KAUST University Campus" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 10px;">
+                            <p style="font-size: 0.9rem; color: var(--ga-gray); margin-top: 0.5rem;">King Abdullah University of Science and Technology (KAUST)</p>
+                        </div>
+                        
+                        <p><strong>FULLY FUNDED GRADUATE SCHOLARSHIPS AT KAUST | ADMISSION FOR 2026 OPEN</strong></p>
+                        
+                        <p>King Abdullah University of Science and Technology, ranked 112 as the best global university in the world, is offering fully funded scholarships with a massive stipend ranging from twenty to thirty thousand United States dollars per year for students who want to pursue a master's and PhD programs at their institution. KAUST is a private, international, and graduate-level research university located in the Kingdom of Saudi Arabia.</p>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-gift"></i> WHAT ARE THE BENEFITS OF THIS SCHOLARSHIP/FELLOWSHIP?</h4>
+                            <ul>
+                                <li><strong>Full tuition support</strong></li>
+                                <li><strong>Monthly living allowance</strong> (ranging from $20,000 - 30,000 annually, depending on qualifications and progression through degree programs)</li>
+                                <li><strong>Housing</strong></li>
+                                <li><strong>Medical and dental coverage</strong></li>
+                                <li><strong>Relocation support</strong> (VISA, FLIGHT,.....)</li>
+                            </ul>
+                        </div>
+                        
+                        <h3>HOW TO APPLY FOR THIS SCHOLARSHIP?</h3>
+                        <p>You only need to apply for admission, and once you are admitted, you qualify for this fully funded fellowship until the duration of your graduate studies.</p>
+                        
+                        <h3>WHAT ARE THE ADMISSION APPLICATION REQUIREMENTS?</h3>
+                        <ul>
+                            <li><strong>English proficiency requirement:</strong>
+                                <ul>
+                                    <li>A minimum TOEFL score of 81 on the IBT (Internet-Based Test) or</li>
+                                    <li>6.5 on the IELTS. KAUST admission code is 4107. Only official TOEFL or IELTS scores are accepted</li>
+                                </ul>
+                            </li>
+                            <li>KAUST does not require the GRE for admission. However, KAUST strongly encourages students to take the GRE General Test.</li>
+                            <li>Official and complete university Transcript/Mark sheets/Graduation Certificate/Academic Record from every institution previously attended. Your transcript must include the university grading scale for all documents submitted.</li>
+                            <li>Three letters of recommendation must be submitted on your behalf.</li>
+                            <li>Curriculum Vitae/CV</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-hands-helping"></i> DO YOU NEED HELP WITH THE APPLICATION?</h4>
+                            <p>Feel free to contact us; we are happy to help you with your application on all required supporting documents until the application is complete.</p>
+                        </div>
+                        
+                        <h3>Available Study Areas at KAUST</h3>
+                        <ul>
+                            <li><strong>Biological and Environmental Science and Engineering:</strong> Bioscience, Environmental Science, Marine Science, Plant Science</li>
+                            <li><strong>Computer, Electrical and Mathematical Science and Engineering:</strong> Computer Science, Electrical Engineering, Applied Mathematics, Statistics</li>
+                            <li><strong>Physical Science and Engineering:</strong> Chemical Engineering, Chemistry, Earth Science, Energy Resources, Material Science, Mechanical Engineering</li>
+                        </ul>
+                        
+                        <div class="deadline-warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div>
+                                <strong>Application Deadline:</strong> January 15, 2026 (for Fall 2026 admission)
+                            </div>
+                        </div>
+                        
+                        <h3>Why Choose KAUST?</h3>
+                        <ul>
+                            <li>World-class research facilities and laboratories</li>
+                            <li>International faculty from top universities worldwide</li>
+                            <li>Multicultural campus with students from over 100 countries</li>
+                            <li>Modern campus with state-of-the-art amenities</li>
+                            <li>Strong industry connections and career opportunities</li>
+                            <li>Strategic location in the Middle East with global impact</li>
+                        </ul>
+                        
+                        <div class="highlight-box">
+                            <h4><i class="fas fa-lightbulb"></i> Application Tips</h4>
+                            <ul>
+                                <li>Contact potential supervisors before applying to discuss research interests</li>
+                                <li>Tailor your statement of purpose to specific research areas at KAUST</li>
+                                <li>Highlight any research experience and publications</li>
+                                <li>Choose recommenders who can speak to your research abilities</li>
+                                <li>Apply early to allow time for document preparation</li>
+                            </ul>
+                        </div>
+                    `,
+                    blogUrl: "https://xmaopportunitiesportal.blogspot.com/search?q=KAUST+FULLY+FUNDED+GRADUATE+SCHOLARSHIPS",
+                    tags: ["saudi", "fully-funded", "master", "phd", "science"]
+                },
+            ];
+            
+            displayedScholarships = [...scholarships];
+            displayScholarships(displayedScholarships.slice(0, itemsPerPage));
+        }
+        
+        // ===== DISPLAY SCHOLARSHIPS =====
+        function displayScholarships(scholarshipsToShow) {
+            const grid = document.getElementById('scholarshipGrid');
+            
+            if (scholarshipsToShow.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: var(--ga-gray); margin-bottom: 1rem;"></i>
+                        <h3 style="color: var(--ga-gray); margin-bottom: 1rem;">No scholarships found</h3>
+                        <p style="color: var(--ga-gray);">Try adjusting your filters or check back later for new opportunities.</p>
+                    </div>
+                `;
+                document.getElementById('loadMoreContainer').style.display = 'none';
+                return;
+            }
+            
+            let scholarshipsHTML = '';
+            scholarshipsToShow.forEach(scholarship => {
+                scholarshipsHTML += `
+                    <div class="scholarship-card">
+                        <div class="scholarship-header">
+                            <h3 class="scholarship-title">${scholarship.title}</h3>
+                            <p class="scholarship-university">${scholarship.university}</p>
+                        </div>
+                        <div class="scholarship-body">
+                            <div class="scholarship-meta">
+                                <span><i class="fas fa-globe"></i> ${scholarship.country}</span>
+                                <span><i class="fas fa-graduation-cap"></i> ${scholarship.degree}</span>
+                            </div>
+                            <div class="scholarship-meta">
+                                <span><i class="fas fa-money-bill-wave"></i> ${scholarship.funding}</span>
+                                <span><i class="fas fa-calendar-alt"></i> ${scholarship.deadline}</span>
+                            </div>
+                            <div class="scholarship-tags">
+                                <span class="scholarship-tag">${scholarship.field}</span>
+                                <span class="scholarship-tag">${scholarship.duration}</span>
+                            </div>
+                            <p class="scholarship-description">${scholarship.description}</p>
+                            <div class="scholarship-actions">
+                                <button class="btn-read-more" onclick="openScholarshipDetails(${scholarship.id})">
+                                    <i class="fas fa-book-open"></i> Read More
+                                </button>
+                                <button class="btn-secondary" onclick="openGoogleForm()">
+                                    <i class="fas fa-handshake"></i> Request Assistance
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = scholarshipsHTML;
+            
+            const totalDisplayed = currentPage * itemsPerPage + scholarshipsToShow.length;
+            const hasMore = totalDisplayed < displayedScholarships.length;
+            document.getElementById('loadMoreContainer').style.display = hasMore ? 'block' : 'none';
+        }
+        
+        // ===== OPEN SCHOLARSHIP DETAILS POPUP =====
+        function openScholarshipDetails(scholarshipId) {
+            const scholarship = scholarships.find(s => s.id === scholarshipId);
+            if (!scholarship) return;
+            
+            // Set popup title and metadata
+            document.getElementById('popupTitle').textContent = scholarship.title;
+            document.getElementById('popupUniversity').textContent = scholarship.university;
+            document.getElementById('popupCountry').textContent = scholarship.country;
+            document.getElementById('popupDegree').textContent = scholarship.degree;
+            document.getElementById('popupDeadline').textContent = scholarship.deadline;
+            
+            // Set popup content
+            document.getElementById('popupContent').innerHTML = scholarship.blogContent;
+            
+            // Show popup
+            document.getElementById('scholarshipPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeScholarshipPopup() {
+            document.getElementById('scholarshipPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function loadMoreScholarships() {
+            currentPage++;
+            const startIndex = currentPage * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const nextScholarships = displayedScholarships.slice(startIndex, endIndex);
+            
+            const grid = document.getElementById('scholarshipGrid');
+            nextScholarships.forEach(scholarship => {
+                const card = createScholarshipCard(scholarship);
+                grid.appendChild(card);
+            });
+            
+            const totalDisplayed = (currentPage + 1) * itemsPerPage;
+            const hasMore = totalDisplayed < displayedScholarships.length;
+            document.getElementById('loadMoreContainer').style.display = hasMore ? 'block' : 'none';
+        }
+        
+        function createScholarshipCard(scholarship) {
+            const div = document.createElement('div');
+            div.className = 'scholarship-card';
+            div.innerHTML = `
+                <div class="scholarship-header">
+                    <h3 class="scholarship-title">${scholarship.title}</h3>
+                    <p class="scholarship-university">${scholarship.university}</p>
+                </div>
+                <div class="scholarship-body">
+                    <div class="scholarship-meta">
+                        <span><i class="fas fa-globe"></i> ${scholarship.country}</span>
+                        <span><i class="fas fa-graduation-cap"></i> ${scholarship.degree}</span>
+                    </div>
+                    <div class="scholarship-meta">
+                        <span><i class="fas fa-money-bill-wave"></i> ${scholarship.funding}</span>
+                        <span><i class="fas fa-calendar-alt"></i> ${scholarship.deadline}</span>
+                    </div>
+                    <div class="scholarship-tags">
+                        <span class="scholarship-tag">${scholarship.field}</span>
+                        <span class="scholarship-tag">${scholarship.duration}</span>
+                    </div>
+                    <p class="scholarship-description">${scholarship.description}</p>
+                    <div class="scholarship-actions">
+                        <button class="btn-read-more" onclick="openScholarshipDetails(${scholarship.id})">
+                            <i class="fas fa-book-open"></i> Read More
+                        </button>
+                        <button class="btn-secondary" onclick="openGoogleForm()">
+                            <i class="fas fa-handshake"></i> Request Assistance
+                        </button>
+                    </div>
+                </div>
+            `;
+            return div;
+        }
+        
+        // ===== FILTERS =====
+        function applyFilters() {
+            const country = document.getElementById('countryFilter').value.toLowerCase();
+            const degree = document.getElementById('degreeFilter').value.toLowerCase();
+            const funding = document.getElementById('fundingFilter').value.toLowerCase();
+            
+            displayedScholarships = scholarships.filter(scholarship => {
+                if (country && !scholarship.country.toLowerCase().includes(country)) return false;
+                if (degree && !scholarship.degree.toLowerCase().includes(degree)) return false;
+                if (funding && !scholarship.funding.toLowerCase().includes(funding)) return false;
+                return true;
+            });
+            
+            currentPage = 0;
+            displayScholarships(displayedScholarships.slice(0, itemsPerPage));
+        }
+        
+        function resetFilters() {
+            document.getElementById('countryFilter').value = '';
+            document.getElementById('degreeFilter').value = '';
+            document.getElementById('fundingFilter').value = '';
+            displayedScholarships = [...scholarships];
+            currentPage = 0;
+            displayScholarships(displayedScholarships.slice(0, itemsPerPage));
+        }
+        
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href !== '#') {
+                        e.preventDefault();
+                        scrollToSection(href.substring(1));
+                    }
+                });
+            });
+        }
+        
+        // ===== NAVIGATION & UI =====
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        }
+        
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                document.getElementById('mobileNav').classList.remove('active');
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+                window.scrollTo({
+                    top: section.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // ===== FOOTER FUNCTIONS =====
+        function subscribeNewsletter() {
+            const emailInput = document.querySelector('.newsletter-input');
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Show loading state
+            const originalBtn = document.querySelector('.newsletter-btn');
+            originalBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+            originalBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                alert('Thank you for subscribing to our newsletter! You will receive updates on the latest scholarship opportunities.');
+                emailInput.value = '';
+                originalBtn.innerHTML = 'Subscribe';
+                originalBtn.disabled = false;
+            }, 1500);
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // ===== EXTERNAL LINKS =====
+        function openGoogleForm() {
+            window.open('https://docs.google.com/forms/d/e/1FAIpQLSdel6b8-7EZ3nr1OleLs9bEony-WgymoLs1l0Dag0FyFxtSPQ/viewform', '_blank');
+        }
+        
+        function openCalendly() {
+            window.open('https://calendly.com/goabroadadmissions/one-on-one-consultation', '_blank');
+        }
+        
+        // ===== FORM SUBMISSIONS =====
+        async function submitContactForm(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="loading"></div> Sending...';
+            
+            const formData = new FormData(form);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone') || 'Not provided',
+                subject: formData.get('subject'),
+                message: formData.get('message'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const recipient = "goabroadadmissions@outlook.com";
+            const subject = `New Contact Form: ${data.subject}`;
+            const body = `
+Name: ${data.name}
+Email: ${data.email}
+Phone: ${data.phone}
+Subject: ${data.subject}
+Message: ${data.message}
+Timestamp: ${new Date().toLocaleString()}
+            `.trim();
+            
+            const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            form.reset();
+            window.location.href = mailtoLink;
+            
+            alert('Message prepared! Your email client is opening with the message ready to send to goabroadadmissions@outlook.com');
+            
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+        }
+    </script>
+</body>
+</html>
